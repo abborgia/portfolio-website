@@ -1,0 +1,10 @@
+<section id="skills" class="py-20 lg:py-32 px-8 lg:px-16">
+    <div class="container mx-auto max-w-7xl space-y-12">
+      <h2 class="text-4xl sm:text-5xl font-bold font-['Poppins'] text-center lg:text-left text-accent mb-12">Stack Tecnológico y Competencias</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+        @for (skill of skillsData; track skill.name) {
+          <app-skill-item [skill]="skill"></app-skill-item>
+        }
+      </div>
+    </div>
+</section>

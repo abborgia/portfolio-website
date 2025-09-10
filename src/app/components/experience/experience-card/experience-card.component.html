@@ -1,0 +1,10 @@
+<div class="card p-6 lg:p-8 bg-[#131427]">
+  <div class="flex items-center space-x-4 mb-4">
+    <img class='w-12 h-12 rounded-full' [src]='experience.companyLogo' [alt]='experience.company + " logo"'>
+    <div>
+      <h3 class="text-2xl font-['Poppins'] text-neon">{{ experience.title }}</h3>
+      <p class="text-textmain">{{ experience.company }} | {{ experience.duration }}</p>
+    </div>
+  </div>
+  <p class="text-textsecondary">{{ experience.description }}</p>
+</div>

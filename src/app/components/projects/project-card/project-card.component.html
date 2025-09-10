@@ -1,0 +1,11 @@
+<div class="card h-full flex flex-col">
+  <img [src]="project.image" [alt]="project.name" class="w-full h-48 object-scale-down  rounded-lg ">
+  <div class="p-6 flex-grow flex flex-col">
+    <h3 class="text-2xl font-['Poppins'] text-neon mb-2">{{ project.name }}</h3>
+    <p class="text-gray-400 mb-4 flex-grow">{{ project.description }}</p>
+    <div class="flex flex-col space-y-4 mt-4">
+      <a [href]="project.liveUrl" target="_blank" class="btn-primary text-center">Ver Demo</a>
+      <a [href]="project.sourceUrl" target="_blank" class="btn-secondary text-center">Código Fuente</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<section id="experience" class="py-20 lg:py-32 px-8 lg:px-16">
+  <div class="container mx-auto max-w-7xl">
+    <h2 class="text-4xl sm:text-5xl font-bold font-poppins text-center lg:text-left text-accent">Trayectoria Profesional:</h2>
+    <h3 class="text-3x1 sm:text-4xl font-bold font-ibm text-center lg:text-left text-textmain mb-12">Liderazgo y Resultados</h3>
+
+    
+    @for (experience of experienceData; track experience.title) {
+      <div class="mb-8">
+        <app-experience-card [experience]="experience"></app-experience-card>
+      </div>
+    }
+     
+    @empty {
+      <p class="text-center text-textsecondary">No hay experiencias laborales para mostrar en este momento.</p>
+    }
+  </div>
+</section>

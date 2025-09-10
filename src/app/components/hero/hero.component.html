@@ -1,0 +1,61 @@
+<!-- <section id="hero" class="min-h-screen flex items-center justify-center p-8 lg:p-16"> -->
+<!-- <section id="hero" class="min-h-screen grid grid-cols-1 lg:grid-cols-6 gap-8 lg:gap-16 items-center p-8 lg:p-16">
+
+  <div class=" col-span-4 lg:px-20 flex flex-col justify-center text-center lg:text-left space-y-4 lg:space-y-6 h-full">
+    <h2 class="text-xl sm:text-2xl font-bold font-['Poppins'] text-neon">
+      Ingeniero de Sistemas
+    </h2>
+    <h1 class="text-textsecondary text-5xl sm:text-6xl md:text-7xl font-extrabold font-['Poppins'] leading-tight">
+      Eduardo Serey
+    </h1>
+    <p class="text-lg sm:text-xl md:text-2xl font-['Lato']">
+      Creando Soluciones Tecnológicas que Impulsan la Eficiencia Operativa y la Toma de Decisiones Estratégicas.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
+      <a href="#contacto" class="btn-primary">Hablemos de tu Proyecto</a>
+      <a href="ruta/a/tu/cv.pdf" download class="btn-secondary">Descargar CV</a>
+    </div>
+  </div>
+
+  <div class="col-span-2 flex justify-center items-center lg:order-last order-first">
+    <div class="flex-shrink-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 image-container">
+      <div class="image-placeholder">
+        <img src="img-hero/imagen2-3.png" alt="Eduardo Serey">
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<section id="project-hero" class="min-h-screen flex items-center bg-primary">
+  <!-- aquí usamos container para que el hero respete el mismo ancho que el resto -->
+  <div class="container grid grid-cols-1 lg:grid-cols-6 gap-4 lg:gap-12 place-content-center px-8 lg:px-16">
+
+    <!-- Texto -->
+    <div class="mt-7 lg:col-span-4 lg:px-5 flex flex-col justify-center text-center lg:text-left space-y-4 lg:space-y-6 h-full">
+      <h1 class="font-poppins font-bold text-4xl sm:text-5xl md:text-5xl text-accent leading-tight mt-6 md:mt-0">
+        Ingeniero de Sistemas
+      </h1>
+      <h2 class="font-poppins font-bold text-5xl sm:text-6xl md:text-6xl text-textsecondary mt-2 leading-tight">Eduardo Serey
+      </h2>
+
+      <p class="mt-6 text-lg sm:text-xl md:text-xl font-lato text-textmain">
+        Creando Soluciones Tecnológicas que Impulsan la Eficiencia Operativa y la Toma de Decisiones Estratégicas.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center space-y-4 sm:space-y-0 sm:space-x-6 !mt-12 !lg:mt-8">
+        <a href="#contact" class="btn btn-primary w-full sm:w-auto !font-ibm">Hablemos de tu Proyecto</a>
+        <a href="CV 03_2025 EDUARDO SEREY.pdf" download="CV-Eduardo-Serey.pdf"
+          class="btn btn-secondary w-full sm:w-auto !font-ibm">Descargar CV</a>
+      </div>
+    </div>
+
+    <!-- Imagen -->
+    <div class="mt-7 lg:col-span-2 flex justify-center items-center lg:order-last order-first">
+      <div
+        class="w-[220px] h-[320px] sm:w-[300px] sm:h-[400px] lg:w-[280px] lg:h-[400px] overflow-hidden rounded-[1.5rem] shadow-xl">
+        <img class="object-cover object-center w-full h-full" alt="hero" [src]="heroImage">
+      </div>
+    </div>
+
+  </div>
+</section>

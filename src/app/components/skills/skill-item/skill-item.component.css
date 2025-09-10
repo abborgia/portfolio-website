@@ -1,0 +1,11 @@
+.btn-hover {
+  /* Estado inicial del elemento */
+  transform: translateY(0);
+  /* Definimos la transición */
+  transition: transform 0.3s ease-in-out; 
+}
+
+.btn-hover:hover {
+  /* Estado final del elemento al pasar el cursor */
+  transform: translateY(-5px);
+}
