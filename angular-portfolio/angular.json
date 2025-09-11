@@ -62,7 +62,8 @@
               "buildTarget": "angular-portfolio:build:production"
             },
             "development": {
-              "buildTarget": "angular-portfolio:build:development"
+              "buildTarget": "angular-portfolio:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
