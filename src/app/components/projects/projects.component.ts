@@ -28,9 +28,9 @@ export class ProjectsComponent {
       sourceUrl: '#'
     },
     {
-      name: 'Proyecto 3',
+      name: 'Mi Portafolio Personal',
       description: 'Una breve descripción del proyecto, las tecnologías utilizadas y el problema que resolvió.',
-      image: 'img-projects/AI-in-mobile-app-development.webp',
+      image: 'img-projects/portafolio.png',
       liveUrl: '#',
       sourceUrl: '#'
     }
