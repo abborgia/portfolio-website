@@ -13,6 +13,11 @@ services:
       - webroot:/var/www/certbot # Mount webroot for Certbot challenges
     depends_on:
       - backend # Frontend only depends on backend for application logic
+    healthcheck: # Added healthcheck for frontend
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
   
   backend:
     container_name: portfolio_backend
@@ -24,6 +29,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck: # Added healthcheck for backend
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
   db:
     image: postgres:15-alpine
