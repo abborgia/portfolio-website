@@ -12,8 +12,7 @@ services:
       - certbot-etc:/etc/letsencrypt # Mount Certbot certs
       - webroot:/var/www/certbot # Mount webroot for Certbot challenges
     depends_on:
-      - backend
-      - certbot # Uncommented: Nginx depends on Certbot for certs (for certs to be present)
+      - backend # Frontend only depends on backend for application logic
   
   backend:
     container_name: portfolio_backend
@@ -49,8 +48,8 @@ services:
     volumes:
       - certbot-etc:/etc/letsencrypt
       - webroot:/var/www/certbot
-    command: certbot renew --webroot -w /var/www/certbot # Changed to renewal command
-    restart: unless-stopped # Added: Restart policy for automatic renewal
+    command: certbot renew --webroot -w /var/www/certbot # Renewal command
+    restart: unless-stopped # Restart policy for automatic renewal
     depends_on:
       - frontend # Certbot needs Nginx to be running for the challenge
 
