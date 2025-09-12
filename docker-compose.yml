@@ -6,9 +6,15 @@ services:
     build: ./frontend
     ports:
       - "80:80"
+      - "443:443" # Expose HTTPS port
+    volumes:
+      - ./frontend/nginx-conf:/etc/nginx/conf.d # New volume for Nginx configs
+      - certbot-etc:/etc/letsencrypt # Mount Certbot certs
+      - webroot:/var/www/certbot # Mount webroot for Certbot challenges
     depends_on:
       - backend
-
+      # - certbot # We will uncomment this later, after initial cert generation
+  
   backend:
     container_name: portfolio_backend
     build: ./backend
@@ -37,5 +43,18 @@ services:
       timeout: 5s
       retries: 5
 
+  certbot: # New Certbot service
+    image: certbot/certbot
+    container_name: portfolio_certbot
+    volumes:
+      - certbot-etc:/etc/letsencrypt
+      - webroot:/var/www/certbot
+    command: "tail -f /dev/null" # Keep container running for manual commands
+    # We will run the certbot command manually first
+    # depends_on:
+    #   - frontend # Certbot needs Nginx to be running for the challenge
+
 volumes:
   postgres_data:
+  certbot-etc: # New named volume for Certbot config and certs
+  webroot: # New named volume for Certbot webroot challenge
