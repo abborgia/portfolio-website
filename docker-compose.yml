@@ -13,7 +13,7 @@ services:
       - webroot:/var/www/certbot # Mount webroot for Certbot challenges
     depends_on:
       - backend
-      # - certbot # We will uncomment this later, after initial cert generation
+      - certbot # Uncommented: Nginx depends on Certbot for certs (for certs to be present)
   
   backend:
     container_name: portfolio_backend
@@ -43,18 +43,18 @@ services:
       timeout: 5s
       retries: 5
 
-  certbot: # New Certbot service
+  certbot: # Certbot service
     image: certbot/certbot
     container_name: portfolio_certbot
     volumes:
       - certbot-etc:/etc/letsencrypt
       - webroot:/var/www/certbot
-    command: "tail -f /dev/null" # Keep container running for manual commands
-    # We will run the certbot command manually first
-    # depends_on:
-    #   - frontend # Certbot needs Nginx to be running for the challenge
+    command: certbot renew --webroot -w /var/www/certbot # Changed to renewal command
+    restart: unless-stopped # Added: Restart policy for automatic renewal
+    depends_on:
+      - frontend # Certbot needs Nginx to be running for the challenge
 
 volumes:
   postgres_data:
-  certbot-etc: # New named volume for Certbot config and certs
-  webroot: # New named volume for Certbot webroot challenge
+  certbot-etc: # Named volume for Certbot config and certs
+  webroot: # Named volume for Certbot webroot challenge
